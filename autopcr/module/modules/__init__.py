@@ -145,6 +145,7 @@ planning_modules = ModuleList(
     '规划',
     'planning',
     [
+        role_mastery_calculation,
         get_library_import_data,
         get_need_equip,
         get_normal_quest_recommand,
@@ -230,7 +231,7 @@ tool_modules = ModuleList(
         missing_emblem,
         get_clan_support_unit,
         clear_my_party,
-        remove_cb_ex_equip,
+        remove_ex_equip,
         remove_cb_support,
         remove_normal_ex_equip,
         redeem_unit_swap,
