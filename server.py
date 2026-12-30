@@ -16,7 +16,6 @@ from .autopcr.core.clientpool import instance as clientpool
 from .autopcr.module.modules.labyrinth import _AREA3_UNIT_IDS, _AREA5_UNIT_IDS
 from .autopcr.util.draw import instance as drawer
 from .autopcr.util.excel_export import export_excel
-from .autopcr.module.modules.labyrinth import _AREA3_UNIT_IDS, _AREA5_UNIT_IDS
 import asyncio, datetime
 import aiofiles
 
