@@ -523,33 +523,6 @@ class ex_equip_state(Module):
         self._log(f"恢复完成，共处理{len(changes)}个角色")
 
 
-@name('撤下普通EX装')
-@default(True)
-@description('')
-class remove_normal_ex_equip(Module):
-    async def do_task(self, client: pcrclient):
-        ex_cnt = 0
-        unit_cnt = 0
-        for unit_id in client.data.unit:
-            unit = client.data.unit[unit_id]
-            exchange_list = []
-            for ex_equip in unit.ex_equip_slot:
-                if ex_equip.serial_id != 0:
-                    exchange_list.append(ExtraEquipChangeSlot(slot=ex_equip.slot, serial_id=0))
-                    ex_cnt += 1
-
-            if exchange_list:
-                unit_cnt += 1
-                await client.unit_equip_ex([ExtraEquipChangeUnit(
-                        unit_id=unit_id,
-                        ex_equip_slot=exchange_list,
-                        cb_ex_equip_slot=None)])
-        if ex_cnt:
-            self._log(f"撤下了{unit_cnt}个角色的{ex_cnt}个普通EX装备")
-        else:
-            raise SkipError("所有普通EX装备均已撤下")
-
-
 @name('卸下EX装备')
 @default(True)
 @singlechoice('remove_ex_equip_scope', '卸下范围', '会战EX', ['普通EX', '会战EX', '全部EX'])

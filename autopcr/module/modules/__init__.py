@@ -13,7 +13,6 @@ from .explore_drop import *
 from .gacha import *
 from .hatsune import *
 from .labyrinth import *
-from .labyrinth_sweep import *
 from .room import *
 from .shiori import *
 from .shop import *
@@ -76,7 +75,6 @@ daily_modules = ModuleList(
         mirage_floor_receive,
         mirage_nemesis_sweep,
         tower_cloister_sweep,
-        # labyrinth_sweep,  # 使用自制迷宫模块，不包含该模块
         jjc_reward,
         role_mission_get,
         abyss_quest_sweep,
@@ -233,7 +231,6 @@ tool_modules = ModuleList(
         clear_my_party,
         remove_ex_equip,
         remove_cb_support,
-        remove_normal_ex_equip,
         redeem_unit_swap,
         get_explore_drop_memory_demand,
     ]
